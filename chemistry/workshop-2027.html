@@ -264,6 +264,8 @@ td:first-child{font:500 14px var(--head);padding-right:12px;white-space:nowrap}
 #dots{display:flex;gap:6px;justify-content:center;width:100%;margin-top:4px}
 #dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
 #dots i.on{background:var(--blue);width:22px;border-radius:4px}
+#visits{width:100%;text-align:center;font:400 12px var(--head);color:var(--soft,#777);margin-top:2px}
+#visits .ms{font-size:15px;vertical-align:-3px;margin-right:4px}
 </style>
 <div class="bar">
  <button class="btn icon" id="prev" aria-label="Previous page"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -272,6 +274,7 @@ td:first-child{font:500 14px var(--head);padding-right:12px;white-space:nowrap}
  <button class="btn" id="toc"><span class="ms">toc</span>Contents</button>
  <button class="btn fill" id="reg"><span class="ms">how_to_reg</span>Register</button>
  <div id="dots" aria-hidden="true"></div>
+ <div id="visits" hidden><span class="ms" aria-hidden="true">visibility</span><span id="vcount"></span> visits</div>
 </div>
 <script>
 {
@@ -333,6 +336,11 @@ stage.addEventListener('pointerup',e=>{
  else if(wide&&!String(getSelection())){const r=stage.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1)}
 });
 addEventListener('resize',layout);layout();
+// visit counter (abacus.jasoncameron.dev): counts once per browser session
+try{const K='deepaksamuel-github-io/chemistry-workshop-2027',seen=sessionStorage.getItem('wv');
+ fetch(`https://abacus.jasoncameron.dev/${seen?'get':'hit'}/${K}`).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  if(typeof d.value!=='number')return;sessionStorage.setItem('wv','1');
+  $('vcount').textContent=d.value.toLocaleString();$('visits').hidden=false}).catch(()=>{})}catch(e){}
 try{document.fonts.load('24px "Material Symbols Rounded"','home').then(f=>{if(f.length)document.documentElement.classList.add('msok')}).catch(()=>{})}catch(e){}
 }
 </script>
